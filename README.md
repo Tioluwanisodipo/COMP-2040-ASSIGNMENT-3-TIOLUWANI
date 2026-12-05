@@ -15,3 +15,11 @@ Earlier work: `earlier-work/ (Assignment 2)`, as it was.
 - **auto_theft_clean.csv.gz:** It contains data about every car theft and related offences reported in Toronto since year **2014** and was last updated on **October 8, 2026**. This dataset was downloaded on: **(September 29, 2026)**
     - Link: (https://data.tps.ca/datasets/TorontoPS::auto-theft-open-data/about)
 
+- **toronto_vehicle_registrations_2021_Q1_2026_Q2.csv:** It contains data about vehicle registrations in Toronto from **Q1 2021** till **Q2 2026** 
+    - Link: (https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501): Released on **2026-09-08**, and downloaded on **2026-12-05**
+
+
+## Split data
+
+- **auto_thefts_clean_2014_2025.csv:** contains Toronto auto thefts and related offences reported since **2014** to **2025**. This dataset is a split of `auto_theft_clean.csv.gz`, with the latest year **2026** kept outside this repository to reappear later.
+    - The **2026** Toronto auto theft data has been stored outside of this repository and will reappear after concluding the story, to show new changes.
