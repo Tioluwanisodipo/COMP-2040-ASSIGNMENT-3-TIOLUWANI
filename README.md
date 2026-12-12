@@ -25,6 +25,8 @@ Earlier work: `earlier-work/ (Assignment 2)`, as it was.
 - **Passenger Vehicle CPI.csv:** It contains data about Passenger Vehicle Consumer Price index from january 2014 till September 2026.
     - Link: (https://www150.statcan.gc.ca/t1/tbl1/en/cv!recreate.action?pid=1810000401&selectedNodeIds=1D14,2D180&checkedLevels=&refPeriods=20140101,20260901&dimensionLayouts=layout2,layout3,layout2&vectorDisplay=false): Released on **2026-11-16**, and downloaded on **2026-12-11**
 
+- **neighbourhood-profiles-2021-158-model.xlsx** This dataset contains the profiles of Toronto's 158 neighbourhoods collected during **2021** population census.
+    - Link: (https://open.toronto.ca/dataset/neighbourhood-profiles/): Released in **2021 April**, and Refreshed on **Nov 24, 2026**
 
 ## Split data
 
