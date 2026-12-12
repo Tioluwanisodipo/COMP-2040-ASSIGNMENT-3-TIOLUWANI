@@ -8,6 +8,10 @@
 
 **Draft Story Question:** my a2 report found that car thefts in Toronto increased significantly between 2021 and 2023, before declining. What factors might explain this rise and subsequent decline, and how do reported auto theft patterns differ between weekdays and weekends?
 
+**Story Question:** My A2 report found that auto thefts in Toronto increased significantly between 2021 ans 2023 before declining, with West Humber-Clairville recording the highest number of reported incidents and thefts generally being more frequent on weekdays than weekends. `What factors might explain this rise and subsequent decline, why did West Humber-Clairville record the highest number of auto thefts, and what might explain the differences between weekday and weekend theft patterns?`
+
+**Chapters:** (1) The Rise and Decline of Toronto Auto Thefts (2) Understanding West Humber-Clairville (3) Understanding Weekday and Weekend Differences
+
 Earlier work: `earlier-work/ (Assignment 2)`, as it was.
 
 ## Data
