@@ -22,6 +22,9 @@ Earlier work: `earlier-work/ (Assignment 2)`, as it was.
 - **toronto_vehicle_registrations_2021_Q1_2026_Q2.csv:** It contains data about vehicle registrations in Toronto from **Q1 2021** till **Q2 2026** 
     - Link: (https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501): Released on **2026-09-08**, and downloaded on **2026-12-05**
 
+- **Passenger Vehicle CPI.csv:** It contains data about Passenger Vehicle Consumer Price index from january 2014 till September 2026.
+    - Link: (https://www150.statcan.gc.ca/t1/tbl1/en/cv!recreate.action?pid=1810000401&selectedNodeIds=1D14,2D180&checkedLevels=&refPeriods=20140101,20260901&dimensionLayouts=layout2,layout3,layout2&vectorDisplay=false): Released on **2026-11-16**, and downloaded on **2026-12-11**
+
 
 ## Split data
 
