@@ -35,16 +35,6 @@ def load_releases(paths, key):
     return combined
 
 
-def monthly_to_quarterly_mean(df, date_column, value_column):
-    """Calculate the average monthly value for each calendar quarter."""
-    data = df[[date_column, value_column]].copy()
-    data[date_column] = pd.to_datetime(data[date_column])
-    data["quarter"] = data[date_column].dt.to_period("Q")
-
-    quarterly = data.groupby("quarter")[value_column].mean().reset_index()
-    return quarterly
-
-
 def weekday_weekend_summary(df, date_column):
     """Compare incident totals and average incidents per weekday/weekend day."""
     dates = pd.to_datetime(df[date_column]).dt.normalize()
@@ -79,6 +69,7 @@ def ranked_bars(ax, values, title, xlabel):
     ax.set_xlabel(xlabel)
     return ax
 
+
 def line_plot(ax, x, y, title, xlabel, ylabel, label):
     """This creates a line chart making annual comparisons easier for chapters with annual data"""
     ax.plot(x, y, marker="o", label=label)
@@ -86,6 +77,7 @@ def line_plot(ax, x, y, title, xlabel, ylabel, label):
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     return ax
+
 
 def plot_percentage_comparison(ax, df, year_column, first_column, second_column, first_label, second_label, title):
     """Plot two variables as percentage changes from the first year.
