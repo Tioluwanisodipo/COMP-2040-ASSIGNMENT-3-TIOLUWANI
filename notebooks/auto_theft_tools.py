@@ -79,10 +79,36 @@ def ranked_bars(ax, values, title, xlabel):
     ax.set_xlabel(xlabel)
     return ax
 
-def line_plot(ax, x, y, title, xlabel, ylabel):
+def line_plot(ax, x, y, title, xlabel, ylabel, label):
     """This creates a line chart making annual comparisons easier for chapters with annual data"""
-    ax.plot(x, y, marker="o")
+    ax.plot(x, y, marker="o", label=label)
     ax.set_title(title)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     return ax
+
+def plot_percentage_comparison(ax, df, year_column, first_column, second_column, first_label, second_label, title):
+    """Plot two variables as percentage changes from the first year.
+    
+    Each variable is set to 0 in the first year, making the relative changes easier to compare.
+    Returns the data with two calculated percentage-change columns
+
+    Used: in chapter 1 (03-story) to compare Auto thefts patterns against Passenger Vehicle CPI
+    """
+
+    data = df.sort_values(year_column).copy()
+    first_start = data[first_column].iloc[0]
+    second_start = data[second_column].iloc[0]
+
+    data["first_change_pct"] = (data[first_column] / first_start - 1) * 100
+    data["second_change_pct"] = (data[second_column] / second_start - 1) * 100
+
+    ax.plot(data[year_column], data["first_change_pct"], marker="o", label=first_label)
+    ax.plot(data[year_column], data["second_change_pct"], marker="o", label=second_label)
+    ax.axhline(0, linewidth=0.8, linestyle="--")
+    ax.set_title(title)
+    ax.set_xlabel("Year")
+    ax.set_ylabel("Percentage change from first year")
+    ax.legend()
+
+    return data
