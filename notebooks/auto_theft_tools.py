@@ -78,3 +78,11 @@ def ranked_bars(ax, values, title, xlabel):
     ax.set_title(title)
     ax.set_xlabel(xlabel)
     return ax
+
+def line_plot(ax, x, y, title, xlabel, ylabel):
+    """This creates a line chart making annual comparisons easier for chapters with annual data"""
+    ax.plot(x, y, marker="o")
+    ax.set_title(title)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    return ax
