@@ -61,15 +61,6 @@ def weekday_weekend_summary(df, date_column):
     return summary
 
 
-def ranked_bars(ax, values, title, xlabel):
-    """Draw a simple horizontal bar chart, with the largest value at the top."""
-    values = values.sort_values()
-    ax.barh(values.index.astype(str), values.values)
-    ax.set_title(title)
-    ax.set_xlabel(xlabel)
-    return ax
-
-
 def line_plot(ax, x, y, title, xlabel, ylabel, label):
     """This creates a line chart making annual comparisons easier for chapters with annual data"""
     ax.plot(x, y, marker="o", label=label)
@@ -104,3 +95,36 @@ def plot_percentage_comparison(ax, df, year_column, first_column, second_column,
     ax.legend()
 
     return data
+
+def key_numbers(annual_summary, annual_changes, neighbourhood_summary, weekday_summary, hourly_pct):
+    """Display the main numbers reported in the Toronto auto theft 03-story notebook.
+    
+    Used in: Story notebook '03-story' to highlight the change in values when notebook is refreshed with new data.
+    """
+
+    # Chapter 1: Annual auto theft trends: rise and fall
+    highest_theft = annual_summary.loc[annual_summary["theft_count"].idxmax()]
+    largest_increase = annual_changes.loc[annual_changes["theft_change_pct"].idxmax()]
+    largest_decline = annual_changes.loc[annual_changes["theft_change_pct"].idxmin()]
+
+    # Chapter 2: Neighbourhoods theft patterns
+    highest_neighbourhood = neighbourhood_summary.loc[neighbourhood_summary["theft_count"].idxmax()]
+    highest_rate = neighbourhood_summary.loc[neighbourhood_summary["thefts_per_1000"].idxmax()]
+
+    # Chapter 3: Weekday, weekend and hourly patterns
+    weekday_avg = weekday_summary.loc[weekday_summary["day_type"] == "Weekday", "average_per_day"].iloc[0]
+    weekend_avg = weekday_summary.loc[weekday_summary["day_type"] == "Weekend", "average_per_day"].iloc[0]
+
+    return pd.Series({
+        "study period": f"{annual_summary['year'].min()} to {annual_summary['year'].max()}",
+        "highest theft year": f"{int(highest_theft['year'])} ({int(highest_theft['theft_count']):,})",
+        "largest annual increase": f"{int(largest_increase['year'])} ({largest_increase['theft_change_pct']:.2f}%)",
+        "largest annual decline": f"{int(largest_decline['year'])} ({largest_decline['theft_change_pct']:.2f}%)",
+        "highest theft neighbourhood": highest_neighbourhood["neighbourhood"],
+        "highest neighbourhood theft count": int(highest_neighbourhood["theft_count"]),
+        "highest average annual theft rate": f"{highest_rate['neighbourhood']} ({highest_rate['thefts_per_1000']:.2f} per 1,000)",
+        "weekday average": f"{weekday_avg:.2f} per day",
+        "weekend average": f"{weekend_avg:.2f} per day",
+        "peak weekday hour": f"{int(hourly_pct['Weekday'].idxmax()):02d}:00",
+        "peak weekend hour": f"{int(hourly_pct['Weekend'].idxmax()):02d}:00",
+    }, name="key number")
